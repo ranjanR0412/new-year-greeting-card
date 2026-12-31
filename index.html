@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta property="og:title" content="A New Year Surprise 🎁" />
+    <meta
+      property="og:description"
+      content="A little surprise awaits you. Tap to unwrap!"
+    />
+    <meta property="og:image" content="cover.png" />
+    <title>A New Year Surprise</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #24101b;
+        display: grid;
+        place-items: center;
+        padding: 15px;
+        font-family: Georgia, serif;
+      }
+
+      .card {
+        width: min(100%, 430px);
+        text-align: center;
+        cursor: pointer;
+      }
+
+      img {
+        width: 100%;
+        display: block;
+        border-radius: 12px;
+      }
+
+      #greeting {
+        display: none;
+        animation: reveal 1s ease;
+      }
+
+      .hint {
+        color: #f1d18b;
+        margin-top: 18px;
+        font:
+          14px Arial,
+          sans-serif;
+      }
+
+      @keyframes reveal {
+        from {
+          opacity: 0;
+          transform: scale(0.92);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="card" id="card">
+      <div id="cover">
+        <img src="cover.png" alt="New Year invitation" />
+        <p class="hint">✨ Tap to open your surprise ✨</p>
+      </div>
+
+      <div id="greeting">
+        <img src="greeting.png" alt="Happy New Year 2027" />
+      </div>
+    </main>
+
+    <script>
+      const card = document.getElementById("card");
+
+      card.addEventListener("click", () => {
+        document.getElementById("cover").style.display = "none";
+        document.getElementById("greeting").style.display = "block";
+      });
+    </script>
+  </body>
+</html>
